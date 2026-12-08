@@ -598,12 +598,18 @@
         <div class="full"><button type="submit" class="btn-primary">Être rappelé</button></div>
         <p class="ct-small full">Vos coordonnées servent uniquement à vous rappeler. <a href="confidentialite.html">Données personnelles</a></p>
       </form>
-      <div class="ct-form" id="ctOk" hidden><div class="full"><h3 style="color:var(--blue-dark);margin-bottom:.5rem">Merci, c'est noté !</h3><p class="ct-small" style="font-size:.95rem">Nous vous rappelons très vite. Pour aller plus loin, vous pouvez aussi faire votre <a href="estimer.html">estimation en 3 minutes</a>.</p></div></div>
+      <div class="ct-form" id="ctOk" hidden><div class="full"><h3 style="color:var(--blue-dark);margin-bottom:.5rem">Demande envoyée !</h3><p class="ct-small" style="font-size:.95rem">Nous vous recontacterons dans les plus brefs délais. Pour aller plus loin, vous pouvez aussi faire votre <a href="estimer.html">estimation en 3 minutes</a>.</p></div></div>
     </div>
   </section>
 
   <script>
   (function(){
+    async function fsend(d, subject){
+      try {
+        const r = await fetch('https://formsubmit.co/ajax/contact.casagarant@gmail.com', { method: 'POST', headers: {'Content-Type': 'application/json', 'Accept': 'application/json'}, body: JSON.stringify(Object.assign({ _subject: subject, _template: 'table', _captcha: 'false' }, d)) });
+        return r.ok;
+      } catch (x) { return false; }
+    }
     const ENDPOINT = ''; /* même URL Google Apps Script que le formulaire d'estimation */
     const f = document.getElementById('ctForm'), err = document.getElementById('ctErr');
     f.addEventListener('submit', async e => {
@@ -617,7 +623,7 @@
         try { await fetch(ENDPOINT, { method: 'POST', mode: 'no-cors', headers: {'Content-Type': 'text/plain;charset=utf-8'}, body: JSON.stringify(d) }); }
         catch (x) { err.textContent = "L'envoi n'a pas abouti, réessayez."; return; }
       } else {
-        location.href = 'mailto:contact.casagarant@gmail.com?subject=' + encodeURIComponent('Demande de rappel : ' + d.nom + ' (' + d.type + ', ' + d.ville + ')') + '&body=' + encodeURIComponent('Nom : ' + d.nom + '\nTéléphone : ' + d.tel + '\nVille : ' + d.ville + '\nType de bien : ' + d.type);
+        if (!(await fsend(d, 'Demande de rappel : ' + d.nom + ' (' + d.type + ', ' + d.ville + ')'))) { err.textContent = "L'envoi n'a pas abouti. Réessayez dans un instant ou écrivez-nous à contact.casagarant@gmail.com."; return; }
       }
       f.hidden = true; document.getElementById('ctOk').hidden = false;
     });

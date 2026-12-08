@@ -374,11 +374,17 @@
       <p class="pa-err full" id="paErr" role="alert"></p>
       <div class="full center"><button type="submit" class="btn-primary">Recevoir la convention</button></div>
     </form>
-    <div class="pa-form pa-ok" id="paOk" hidden><div class="full"><h3 style="color:var(--blue-dark);margin-bottom:.6rem">Merci !</h3><p>Nous revenons vers vous très vite avec la convention de partenariat et votre code partenaire.</p></div></div>
+    <div class="pa-form pa-ok" id="paOk" hidden><div class="full"><h3 style="color:var(--blue-dark);margin-bottom:.6rem">Demande envoyée !</h3><p>Nous vous recontacterons dans les plus brefs délais avec la convention de partenariat et votre code partenaire.</p></div></div>
   </section>
 
   <script>
   (function(){
+    async function fsend(d, subject){
+      try {
+        const r = await fetch('https://formsubmit.co/ajax/contact.casagarant@gmail.com', { method: 'POST', headers: {'Content-Type': 'application/json', 'Accept': 'application/json'}, body: JSON.stringify(Object.assign({ _subject: subject, _template: 'table', _captcha: 'false' }, d)) });
+        return r.ok;
+      } catch (x) { return false; }
+    }
     const ENDPOINT = ''; /* même URL Google Apps Script que le formulaire d'estimation, si souhaité */
     const f = document.getElementById('paForm'), err = document.getElementById('paErr');
     f.addEventListener('submit', async e => {
@@ -396,7 +402,7 @@
         catch (x) { err.textContent = "L'envoi n'a pas abouti, réessayez."; return; }
       } else {
         const body = Object.entries(d).map(([k, v]) => k + ' : ' + v).join('\n');
-        location.href = 'mailto:contact.casagarant@gmail.com?subject=' + encodeURIComponent('Partenariat agent immobilier : ' + d.prenom + ' ' + d.nom) + '&body=' + encodeURIComponent(body);
+        if (!(await fsend(d, 'Partenariat agent immobilier : ' + d.prenom + ' ' + d.nom))) { err.textContent = "L'envoi n'a pas abouti. Réessayez dans un instant ou écrivez-nous à contact.casagarant@gmail.com."; return; }
       }
       f.hidden = true; document.getElementById('paOk').hidden = false;
     });

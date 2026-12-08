@@ -447,8 +447,8 @@
       <!-- CONFIRMATION -->
       <section class="est-done" id="estDone" hidden>
         <div class="ok">✓</div>
-        <h2>Merci, c'est bien reçu !</h2>
-        <p class="hint">Nous étudions votre logement et revenons vers vous sous 48 h avec une estimation personnalisée.</p>
+        <h2>Demande envoyée !</h2>
+        <p class="hint">Nous vous recontacterons dans les plus brefs délais avec une estimation personnalisée de votre logement.</p>
         <div class="est-recap" id="estRecap"></div>
       </section>
 
@@ -463,6 +463,12 @@
 
   <script>
   (function(){
+    async function fsend(d, subject){
+      try {
+        const r = await fetch('https://formsubmit.co/ajax/contact.casagarant@gmail.com', { method: 'POST', headers: {'Content-Type': 'application/json', 'Accept': 'application/json'}, body: JSON.stringify(Object.assign({ _subject: subject, _template: 'table', _captcha: 'false' }, d)) });
+        return r.ok;
+      } catch (x) { return false; }
+    }
     /* ==========================================================
        RÉCEPTION DES RÉPONSES
        Coller ici l'URL de l'application Google Apps Script
@@ -544,7 +550,7 @@
           err.textContent = "L'envoi n'a pas abouti. Vérifiez votre connexion et réessayez."; return;
         }
       } else {
-        location.href = 'mailto:' + MAILTO + '?subject=' + encodeURIComponent('Demande d\'estimation : ' + (d.type || '') + ' à ' + (d.ville || '')) + '&body=' + encodeURIComponent(recap(d));
+        if (!(await fsend(d, 'Demande d\'estimation : ' + (d.type || '') + ' à ' + (d.ville || '')))) { next.disabled = false; next.textContent = 'Recevoir mon estimation'; err.textContent = "L'envoi n'a pas abouti. Réessayez dans un instant ou écrivez-nous à contact.casagarant@gmail.com."; return; }
       }
       steps.forEach(s => s.classList.remove('active'));
       document.getElementById('estNav').hidden = true;
