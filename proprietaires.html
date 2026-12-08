@@ -255,6 +255,10 @@
     .hero-orbit .hero-ring { width: 240px; height: 240px; }
     .hero-orbit .hero-ring2 { width: 300px; height: 300px; }
     @media (max-width: 640px) { .hero-orbit { width: 230px; height: 230px; } .hero-orbit .hero-icon { width: 140px; height: 140px; } .hero-orbit .hero-ring { width: 180px; height: 180px; } .hero-orbit .hero-ring2 { width: 230px; height: 230px; } }
+    .float-call { position: fixed; right: 20px; bottom: 20px; z-index: 900; display: flex; align-items: center; gap: .55rem; background: var(--gold); color: var(--blue-dark); text-decoration: none; font-weight: 700; padding: .85rem 1.2rem; border-radius: 40px; box-shadow: 0 10px 30px rgba(15,30,51,.3); transition: transform .2s, background .2s; }
+    .float-call:hover { transform: translateY(-2px); background: #d4b87a; }
+    .fc-ico { font-size: 1.1rem; }
+    @media (max-width: 640px) { .float-call { right: 14px; bottom: 14px; padding: .8rem 1rem; } }
   </style>
 </head>
 <body>
@@ -266,10 +270,12 @@
       <li><a href="#formules">Nos formules</a></li>
       <li><a href="#engagements">Garanties</a></li>
       <li><a href="#faq">FAQ</a></li>
+      <li><a href="#contact">Contact</a></li>
       <li><a href="sejours/index.html">Voyageurs</a></li>
     </ul>
     <a href="estimer.html" class="nav-cta">Confier mon bien</a>
   </nav>
+  <a href="#contact" class="float-call" aria-label="Être rappelé"><span class="fc-ico" aria-hidden="true">📞</span><span class="fc-txt">Être rappelé</span></a>
   <style>
     #avant-apres { background: var(--white); }
     .ba-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.6rem; margin-top: 2.5rem; }
@@ -303,6 +309,24 @@
     .why-box p { color: var(--text-soft); line-height: 1.75; }
     .why-items { display: flex; flex-wrap: wrap; gap: .6rem; margin: 1rem 0 1.2rem; }
     .why-items span { background: var(--beige); padding: .55rem .9rem; font-size: .92rem; color: var(--blue-dark); font-weight: 500; }
+    #contact { background: var(--white); }
+    #contact [hidden], .pa-form[hidden] { display: none !important; }
+    .ct-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: start; }
+    .ct-lead { font-size: 1.1rem; color: var(--text-soft); line-height: 1.75; margin-bottom: 2rem; max-width: 520px; }
+    .ct-card { display: flex; gap: 1rem; align-items: center; background: var(--beige); padding: 1.2rem 1.4rem; border-left: 3px solid var(--gold); margin-bottom: 1.6rem; }
+    .ct-card img { width: 64px; height: 64px; border-radius: 50%; background: var(--white); object-fit: contain; padding: 6px; }
+    .ct-card h3 { color: var(--blue-dark); font-size: 1.05rem; margin-bottom: .2rem; }
+    .ct-card p { color: var(--text-soft); font-size: .92rem; line-height: 1.55; }
+    .ct-info { color: var(--text-soft); line-height: 2; }
+    .ct-info a { color: var(--blue-dark); font-weight: 700; text-decoration: none; }
+    .ct-form { background: var(--white); border: 1px solid var(--line); border-top: 3px solid var(--gold); padding: 2rem; display: grid; grid-template-columns: 1fr 1fr; gap: 1rem 1.2rem; box-shadow: 0 18px 50px rgba(15,30,51,.07); }
+    .ct-form label { display: block; font-weight: 700; color: var(--blue-dark); font-size: .92rem; margin-bottom: .4rem; }
+    .ct-form input, .ct-form select { width: 100%; padding: .85rem .9rem; border: 1px solid rgba(31,41,55,.15); background: var(--beige); font: inherit; }
+    .ct-form .full { grid-column: 1 / -1; }
+    .ct-form button { width: 100%; border: 0; cursor: pointer; }
+    .ct-small { font-size: .82rem; color: var(--text-soft); }
+    .ct-err { color: #B42318; font-size: .88rem; min-height: 1.1em; }
+    @media (max-width: 860px) { .ct-grid { grid-template-columns: 1fr; } .ct-form { grid-template-columns: 1fr; padding: 1.4rem; } }
     .btn-dark:hover { background: var(--blue-dark); }
   </style>
   <section id="hero" class="hero-centered">
@@ -551,6 +575,58 @@
     </div>
     <p class="ref-note">Prime versée pour chaque logement signé avec Casa Garant, une seule fois par logement, au premier parrain qui l'a présenté. Le filleul indique le nom du parrain dans son estimation. Conditions complètes dans nos CGV.</p>
   </section>
+
+  <section id="contact">
+    <div class="ct-grid">
+      <div class="reveal">
+        <span class="section-tag">Être rappelé</span>
+        <h2>Votre logement nous <br><em>intéresse peut-être.</em></h2>
+        <p class="ct-lead">Laissez votre numéro. Nous vous rappelons rapidement pour en parler et vous dire quel loyer ou quels revenus nous pouvons vous proposer.</p>
+        <div class="ct-card">
+          <img src="icon-casa-garant.png" alt="">
+          <div><h3>Votre interlocuteur Casa Garant</h3><p>Il suit votre dossier du premier appel à la signature du contrat, puis tout au long de la gestion.</p></div>
+        </div>
+        <div class="ct-info">E-mail : <a href="mailto:contact.casagarant@gmail.com">contact.casagarant@gmail.com</a></div>
+      </div>
+      <form class="ct-form reveal" id="ctForm" novalidate>
+        <div><label for="ct-nom">Prénom et nom</label><input id="ct-nom" name="nom" autocomplete="name" placeholder="Claire Martin" required></div>
+        <div><label for="ct-tel">Téléphone</label><input id="ct-tel" name="tel" type="tel" autocomplete="tel" placeholder="06 12 34 56 78" required></div>
+        <div><label for="ct-ville">Ville du logement</label><input id="ct-ville" name="ville" placeholder="Votre ville" required></div>
+        <div><label for="ct-type">Type de bien</label>
+          <select id="ct-type" name="type"><option>Studio</option><option selected>T2</option><option>T1</option><option>T3</option><option>T4 et plus</option><option>Maison</option></select></div>
+        <input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
+        <p class="ct-err full" id="ctErr" role="alert"></p>
+        <div class="full"><button type="submit" class="btn-primary">Être rappelé</button></div>
+        <p class="ct-small full">Vos coordonnées servent uniquement à vous rappeler. <a href="confidentialite.html">Données personnelles</a></p>
+      </form>
+      <div class="ct-form" id="ctOk" hidden><div class="full"><h3 style="color:var(--blue-dark);margin-bottom:.5rem">Demande envoyée !</h3><p class="ct-small" style="font-size:.95rem">Nous vous recontacterons dans les plus brefs délais. Pour aller plus loin, vous pouvez aussi faire votre <a href="estimer.html">estimation en 3 minutes</a>.</p></div></div>
+    </div>
+  </section>
+
+  <script>
+  (function(){
+    async function fsend(d, subject){
+      try {
+        const r = await fetch('https://formsubmit.co/ajax/contact.casagarant@gmail.com', { method: 'POST', headers: {'Content-Type': 'application/json', 'Accept': 'application/json'}, body: JSON.stringify(Object.assign({ _subject: subject, _template: 'table', _captcha: 'false' }, d)) });
+        return r.ok;
+      } catch (x) { return false; }
+    }
+    const ENDPOINT = ''; /* même URL Google Apps Script que le formulaire d'estimation */
+    const f = document.getElementById('ctForm'), err = document.getElementById('ctErr');
+    f.addEventListener('submit', async e => {
+      e.preventDefault();
+      for (const el of f.querySelectorAll('[required]')) {
+        if (!el.value.trim()) { err.textContent = 'Merci de compléter : ' + el.labels[0].textContent; el.focus(); return; }
+      }
+      const d = { source: 'rappel', date: new Date().toLocaleString('fr-FR') };
+      new FormData(f).forEach((v, k) => d[k] = v);
+      if (ENDPOINT) { fetch(ENDPOINT, { method: 'POST', mode: 'no-cors', headers: {'Content-Type': 'text/plain;charset=utf-8'}, body: JSON.stringify(d) }).catch(() => {}); }
+      if (!(await fsend(d, 'Demande de rappel : ' + d.nom + ' (' + d.type + ', ' + d.ville + ')'))) { err.textContent = "L'envoi n'a pas abouti. Réessayez dans un instant ou écrivez-nous à contact.casagarant@gmail.com."; return; }
+      
+      f.hidden = true; document.getElementById('ctOk').hidden = false;
+    });
+  })();
+  </script>
 
   <section id="partenaire">
     <h2 class="reveal">Prêt à franchir le pas et à nous <em>confier votre bien</em> ?</h2>

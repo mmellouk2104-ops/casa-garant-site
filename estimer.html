@@ -255,6 +255,10 @@
     .hero-orbit .hero-ring { width: 240px; height: 240px; }
     .hero-orbit .hero-ring2 { width: 300px; height: 300px; }
     @media (max-width: 640px) { .hero-orbit { width: 230px; height: 230px; } .hero-orbit .hero-icon { width: 140px; height: 140px; } .hero-orbit .hero-ring { width: 180px; height: 180px; } .hero-orbit .hero-ring2 { width: 230px; height: 230px; } }
+    .float-call { position: fixed; right: 20px; bottom: 20px; z-index: 900; display: flex; align-items: center; gap: .55rem; background: var(--gold); color: var(--blue-dark); text-decoration: none; font-weight: 700; padding: .85rem 1.2rem; border-radius: 40px; box-shadow: 0 10px 30px rgba(15,30,51,.3); transition: transform .2s, background .2s; }
+    .float-call:hover { transform: translateY(-2px); background: #d4b87a; }
+    .fc-ico { font-size: 1.1rem; }
+    @media (max-width: 640px) { .float-call { right: 14px; bottom: 14px; padding: .8rem 1rem; } }
   </style>
 </head>
 <body>
@@ -266,10 +270,12 @@
       <li><a href="proprietaires.html#formules">Nos formules</a></li>
       <li><a href="proprietaires.html#engagements">Garanties</a></li>
       <li><a href="proprietaires.html#faq">FAQ</a></li>
+      <li><a href="proprietaires.html#contact">Contact</a></li>
       <li><a href="sejours/index.html">Voyageurs</a></li>
     </ul>
     <a href="estimer.html" class="nav-cta">Confier mon bien</a>
   </nav>
+  <a href="proprietaires.html#contact" class="float-call" aria-label="Être rappelé"><span class="fc-ico" aria-hidden="true">📞</span><span class="fc-txt">Être rappelé</span></a>
   <style>
     .est-page { background: var(--beige); min-height: 100vh; padding: 130px 6vw 90px; }
     .est-head { text-align: center; max-width: 680px; margin: 0 auto 2.2rem; }
@@ -435,14 +441,15 @@
           </div></div>
         <div class="q"><label for="message">Un mot à ajouter ? <span class="opt">(facultatif)</span></label><textarea class="est-input" id="message" name="message" rows="3"></textarea></div>
         <div class="q"><label for="code_partenaire">Code ou nom du parrain <span class="opt">(si quelqu'un vous a recommandé Casa Garant)</span></label><input class="est-input" id="code_partenaire" name="code_partenaire"></div>
+        <input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
         <label class="consent"><input type="checkbox" id="consent" required> <span>J'accepte que Casa Garant utilise ces informations pour étudier mon bien et me recontacter. Elles ne sont jamais revendues. <a href="confidentialite.html">Politique de confidentialité</a></span></label>
       </section>
 
       <!-- CONFIRMATION -->
       <section class="est-done" id="estDone" hidden>
         <div class="ok">✓</div>
-        <h2>Merci, c'est bien reçu !</h2>
-        <p class="hint">Nous étudions votre logement et revenons vers vous sous 48 h avec une estimation personnalisée.</p>
+        <h2>Demande envoyée !</h2>
+        <p class="hint">Nous vous recontacterons dans les plus brefs délais avec une estimation personnalisée de votre logement.</p>
         <div class="est-recap" id="estRecap"></div>
       </section>
 
@@ -457,6 +464,12 @@
 
   <script>
   (function(){
+    async function fsend(d, subject){
+      try {
+        const r = await fetch('https://formsubmit.co/ajax/contact.casagarant@gmail.com', { method: 'POST', headers: {'Content-Type': 'application/json', 'Accept': 'application/json'}, body: JSON.stringify(Object.assign({ _subject: subject, _template: 'table', _captcha: 'false' }, d)) });
+        return r.ok;
+      } catch (x) { return false; }
+    }
     /* ==========================================================
        RÉCEPTION DES RÉPONSES
        Coller ici l'URL de l'application Google Apps Script
@@ -530,16 +543,9 @@
     async function submit(){
       const d = collect();
       next.disabled = true; next.textContent = 'Envoi…';
-      if (ENDPOINT) {
-        try {
-          await fetch(ENDPOINT, { method: 'POST', mode: 'no-cors', headers: {'Content-Type': 'text/plain;charset=utf-8'}, body: JSON.stringify(d) });
-        } catch (e) {
-          next.disabled = false; next.textContent = 'Recevoir mon estimation';
-          err.textContent = "L'envoi n'a pas abouti. Vérifiez votre connexion et réessayez."; return;
-        }
-      } else {
-        location.href = 'mailto:' + MAILTO + '?subject=' + encodeURIComponent('Demande d\'estimation : ' + (d.type || '') + ' à ' + (d.ville || '')) + '&body=' + encodeURIComponent(recap(d));
-      }
+      d.source = 'estimation';
+      if (ENDPOINT) { fetch(ENDPOINT, { method: 'POST', mode: 'no-cors', headers: {'Content-Type': 'text/plain;charset=utf-8'}, body: JSON.stringify(d) }).catch(() => {}); }
+      if (!(await fsend(d, 'Demande d\'estimation : ' + (d.type || '') + ' à ' + (d.ville || '')))) { next.disabled = false; next.textContent = 'Recevoir mon estimation'; err.textContent = "L'envoi n'a pas abouti. Réessayez dans un instant ou écrivez-nous à contact.casagarant@gmail.com."; return; }
       steps.forEach(s => s.classList.remove('active'));
       document.getElementById('estNav').hidden = true;
       document.querySelector('.est-stepinfo').hidden = true;
