@@ -370,6 +370,7 @@
       <div><label for="pa-biens">Biens à présenter dès maintenant</label>
         <select id="pa-biens" name="biens"><option>Pas encore</option><option>1</option><option>2 à 5</option><option>Plus de 5</option></select></div>
       <div class="full"><label for="pa-msg">Message <span style="font-weight:400">(facultatif)</span></label><textarea id="pa-msg" name="message" rows="3"></textarea></div>
+      <input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
       <label class="consent full"><input type="checkbox" id="pa-consent" required> <span>J'accepte que Casa Garant utilise ces informations pour me recontacter au sujet du partenariat. <a href="confidentialite.html">Politique de confidentialité</a></span></label>
       <p class="pa-err full" id="paErr" role="alert"></p>
       <div class="full center"><button type="submit" class="btn-primary">Recevoir la convention</button></div>
@@ -397,13 +398,8 @@
       }
       const d = { source: 'partenaire', date: new Date().toLocaleString('fr-FR') };
       new FormData(f).forEach((v, k) => d[k] = v);
-      if (ENDPOINT) {
-        try { await fetch(ENDPOINT, { method: 'POST', mode: 'no-cors', headers: {'Content-Type': 'text/plain;charset=utf-8'}, body: JSON.stringify(d) }); }
-        catch (x) { err.textContent = "L'envoi n'a pas abouti, réessayez."; return; }
-      } else {
-        const body = Object.entries(d).map(([k, v]) => k + ' : ' + v).join('\n');
-        if (!(await fsend(d, 'Partenariat agent immobilier : ' + d.prenom + ' ' + d.nom))) { err.textContent = "L'envoi n'a pas abouti. Réessayez dans un instant ou écrivez-nous à contact.casagarant@gmail.com."; return; }
-      }
+      if (ENDPOINT) { fetch(ENDPOINT, { method: 'POST', mode: 'no-cors', headers: {'Content-Type': 'text/plain;charset=utf-8'}, body: JSON.stringify(d) }).catch(() => {}); }
+      if (!(await fsend(d, 'Partenariat agent immobilier : ' + d.prenom + ' ' + d.nom))) { err.textContent = "L'envoi n'a pas abouti. Réessayez dans un instant ou écrivez-nous à contact.casagarant@gmail.com."; return; }
       f.hidden = true; document.getElementById('paOk').hidden = false;
     });
   })();

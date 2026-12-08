@@ -594,6 +594,7 @@
         <div><label for="ct-ville">Ville du logement</label><input id="ct-ville" name="ville" placeholder="Votre ville" required></div>
         <div><label for="ct-type">Type de bien</label>
           <select id="ct-type" name="type"><option>Studio</option><option selected>T2</option><option>T1</option><option>T3</option><option>T4 et plus</option><option>Maison</option></select></div>
+        <input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
         <p class="ct-err full" id="ctErr" role="alert"></p>
         <div class="full"><button type="submit" class="btn-primary">Être rappelé</button></div>
         <p class="ct-small full">Vos coordonnées servent uniquement à vous rappeler. <a href="confidentialite.html">Données personnelles</a></p>
@@ -619,12 +620,9 @@
       }
       const d = { source: 'rappel', date: new Date().toLocaleString('fr-FR') };
       new FormData(f).forEach((v, k) => d[k] = v);
-      if (ENDPOINT) {
-        try { await fetch(ENDPOINT, { method: 'POST', mode: 'no-cors', headers: {'Content-Type': 'text/plain;charset=utf-8'}, body: JSON.stringify(d) }); }
-        catch (x) { err.textContent = "L'envoi n'a pas abouti, réessayez."; return; }
-      } else {
-        if (!(await fsend(d, 'Demande de rappel : ' + d.nom + ' (' + d.type + ', ' + d.ville + ')'))) { err.textContent = "L'envoi n'a pas abouti. Réessayez dans un instant ou écrivez-nous à contact.casagarant@gmail.com."; return; }
-      }
+      if (ENDPOINT) { fetch(ENDPOINT, { method: 'POST', mode: 'no-cors', headers: {'Content-Type': 'text/plain;charset=utf-8'}, body: JSON.stringify(d) }).catch(() => {}); }
+      if (!(await fsend(d, 'Demande de rappel : ' + d.nom + ' (' + d.type + ', ' + d.ville + ')'))) { err.textContent = "L'envoi n'a pas abouti. Réessayez dans un instant ou écrivez-nous à contact.casagarant@gmail.com."; return; }
+      
       f.hidden = true; document.getElementById('ctOk').hidden = false;
     });
   })();

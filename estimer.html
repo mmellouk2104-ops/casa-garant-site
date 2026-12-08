@@ -441,6 +441,7 @@
           </div></div>
         <div class="q"><label for="message">Un mot à ajouter ? <span class="opt">(facultatif)</span></label><textarea class="est-input" id="message" name="message" rows="3"></textarea></div>
         <div class="q"><label for="code_partenaire">Code ou nom du parrain <span class="opt">(si quelqu'un vous a recommandé Casa Garant)</span></label><input class="est-input" id="code_partenaire" name="code_partenaire"></div>
+        <input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
         <label class="consent"><input type="checkbox" id="consent" required> <span>J'accepte que Casa Garant utilise ces informations pour étudier mon bien et me recontacter. Elles ne sont jamais revendues. <a href="confidentialite.html">Politique de confidentialité</a></span></label>
       </section>
 
@@ -542,16 +543,9 @@
     async function submit(){
       const d = collect();
       next.disabled = true; next.textContent = 'Envoi…';
-      if (ENDPOINT) {
-        try {
-          await fetch(ENDPOINT, { method: 'POST', mode: 'no-cors', headers: {'Content-Type': 'text/plain;charset=utf-8'}, body: JSON.stringify(d) });
-        } catch (e) {
-          next.disabled = false; next.textContent = 'Recevoir mon estimation';
-          err.textContent = "L'envoi n'a pas abouti. Vérifiez votre connexion et réessayez."; return;
-        }
-      } else {
-        if (!(await fsend(d, 'Demande d\'estimation : ' + (d.type || '') + ' à ' + (d.ville || '')))) { next.disabled = false; next.textContent = 'Recevoir mon estimation'; err.textContent = "L'envoi n'a pas abouti. Réessayez dans un instant ou écrivez-nous à contact.casagarant@gmail.com."; return; }
-      }
+      d.source = 'estimation';
+      if (ENDPOINT) { fetch(ENDPOINT, { method: 'POST', mode: 'no-cors', headers: {'Content-Type': 'text/plain;charset=utf-8'}, body: JSON.stringify(d) }).catch(() => {}); }
+      if (!(await fsend(d, 'Demande d\'estimation : ' + (d.type || '') + ' à ' + (d.ville || '')))) { next.disabled = false; next.textContent = 'Recevoir mon estimation'; err.textContent = "L'envoi n'a pas abouti. Réessayez dans un instant ou écrivez-nous à contact.casagarant@gmail.com."; return; }
       steps.forEach(s => s.classList.remove('active'));
       document.getElementById('estNav').hidden = true;
       document.querySelector('.est-stepinfo').hidden = true;
