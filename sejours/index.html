@@ -299,6 +299,7 @@
 .booking-fallback a{color:var(--gold-dark);font-weight:600}
 .smoobu-frame{display:block;width:100%;height:900px;border:0;background:var(--white)}
 @media (max-width:640px){.smoobu-frame{height:1100px}}
+.smoobu-embed{width:100%;min-height:600px}.smoobu-embed iframe{width:100%!important;border:0}
   </style>
 </head>
 <body>
@@ -392,9 +393,10 @@
     </div>
     <div class="booking-box has-engine reveal">
       <!-- MOTEUR DE RÉSERVATION SMOOBU (code fourni par Smoobu, ne pas modifier) -->
-      <iframe class="smoobu-frame" title="Réserver L'Écrin Dijonnais"
-        src="https://login.smoobu.com/fr/booking-tool/iframe/1820901?apartmentGroups[]=3420756"
-        loading="lazy"></iframe>
+      <div id="apartmentIframe3420756" class="smoobu-embed">
+        <script type="text/javascript" src="https://login.smoobu.com/js/Settings/BookingToolIframe.js"></script>
+        <script>BookingToolIframe.initialize({"url": "https://login.smoobu.com/fr/booking-tool/iframe/1820901/3420756", "baseUrl": "https://login.smoobu.com", "target": "#apartmentIframe3420756"})</script>
+      </div>
       <p class="booking-fallback">Le calendrier ne s'affiche pas ? <a href="https://booking.smoobu.com/9A1820901?apartmentId=3420756" target="_blank" rel="noopener">Ouvrir la page de réservation</a></p>
     </div>
     <div class="secure-row reveal">
