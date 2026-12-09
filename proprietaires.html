@@ -611,7 +611,7 @@
         return r.ok;
       } catch (x) { return false; }
     }
-    const ENDPOINT = ''; /* même URL Google Apps Script que le formulaire d'estimation */
+    const ENDPOINT = 'https://script.google.com/macros/s/AKfycbzRnJz3_j0y43Ab_CrAtsd09GCSGZvaGd6st7WXB755Hd3amUMvn9O-mseGKM1K7V7H/exec'; /* même URL Google Apps Script que le formulaire d'estimation */
     const f = document.getElementById('ctForm'), err = document.getElementById('ctErr');
     f.addEventListener('submit', async e => {
       e.preventDefault();
